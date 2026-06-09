@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgroVerde - Plataforma de agricultura sustentável. Produtos orgânicos, sementes, ferramentas e conhecimento para uma agricultura moderna e ecológica.">
+    <title>AgroVerde | Agricultura Sustentável</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --primary: #166534;
+            --accent: #4ade80;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #4ade80;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .leaf {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .cart-count {
+            animation: pop 0.3s ease;
+        }
+        
+        @keyframes pop {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="tail-container bg-gray-50 text-gray-800">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-emerald-600 rounded-2xl flex items-center justify-center text-white text-2xl shadow-inner">
+                        🌱
+                    </div>
+                    <div>
+                        <span class="font-bold text-2xl tracking-tight text-emerald-800">Agro</span>
+                        <span class="font-bold text-2xl tracking-tight text-emerald-600">Verde</span>
+                    </div>
+                </div>
+                
+                <!-- Menu -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#inicio" onclick="smoothScrollTo('inicio')" class="nav-link text-gray-700 hover:text-emerald-700">Início</a>
+                    <a href="#produtos" onclick="smoothScrollTo('produtos')" class="nav-link text-gray-700 hover:text-emerald-700">Produtos</a>
+                    <a href="#sobre" onclick="smoothScrollTo('sobre')" class="nav-link text-gray-700 hover:text-emerald-700">Sobre</a>
+                    <a href="#dicas" onclick="smoothScrollTo('dicas')" class="nav-link text-gray-700 hover:text-emerald-700">Dicas</a>
+                    <a href="#contato" onclick="smoothScrollTo('contato')" class="nav-link text-gray-700 hover:text-emerald-700">Contato</a>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleCart()" 
+                            class="relative p-3 hover:bg-gray-100 rounded-2xl transition-colors">
+                        <i class="fa-solid fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" 
+                              class="cart-count absolute -top-1 -right-1 bg-emerald-500 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow">
+                            0
+                        </span>
+                    </button>
+                    
+                    <button onclick="toggleMenu()" 
+                            class="md:hidden p-3">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t py-4">
+            <div class="flex flex-col px-6 gap-4 text-lg">
+                <a href="#inicio" onclick="smoothScrollTo('inicio');toggleMenu()" class="py-2">Início</a>
+                <a href="#produtos" onclick="smoothScrollTo('produtos');toggleMenu()" class="py-2">Produtos</a>
+                <a href="#sobre" onclick="smoothScrollTo('sobre');toggleMenu()" class="py-2">Sobre Nós</a>
+                <a href="#dicas" onclick="smoothScrollTo('dicas');toggleMenu()" class="py-2">Dicas Agrícolas</a>
+                <a href="#contato" onclick="smoothScrollTo('contato');toggleMenu()" class="py-2">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero-bg h-screen flex items-center text-white">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-6 py-2 rounded-3xl mb-6">
+                <span class="text-emerald-300">🌍</span>
+                <span class="uppercase tracking-widest text-sm font-medium">Agricultura do Futuro</span>
+            </div>
+            
+            <h1 class="text-6xl md:text-7xl font-bold leading-tight mb-6">
+                Cultivando o <span class="text-emerald-400">amanhã</span><br>
+                hoje
+            </h1>
+            
+            <p class="max-w-xl mx-auto text-xl mb-10 text-gray-100">
+                Produtos orgânicos, sementes certificadas, ferramentas inteligentes e conhecimento para produtores rurais e entusiastas da agricultura sustentável.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#produtos" 
+                   onclick="smoothScrollTo('produtos')"
+                   class="bg-emerald-600 hover:bg-emerald-700 transition-colors px-10 py-5 rounded-3xl text-lg font-semibold inline-flex items-center justify-center gap-3 shadow-xl">
+                    <i class="fa-solid fa-leaf"></i>
+                    Ver Produtos
+                </a>
+                <a href="#sobre" 
+                   onclick="smoothScrollTo('sobre')"
+                   class="border border-white/80 hover:bg-white/10 transition-colors px-10 py-5 rounded-3xl text-lg font-semibold inline-flex items-center justify-center gap-3">
+                    Conheça o Projeto
+                </a>
+            </div>
+            
+            <div class="mt-16 flex justify-center gap-8 text-sm">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-seedling text-emerald-400"></i>
+                    <div>
+                        <div class="font-semibold">+1200</div>
+                        <div class="text-gray-300 text-xs">Sementes</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-truck text-emerald-400"></i>
+                    <div>
+                        <div class="font-semibold">Entrega</div>
+                        <div class="text-gray-300 text-xs">Todo Brasil</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                    <div>
+                        <div class="font-semibold">100%</div>
+                        <div class="text-gray-300 text-xs">Orgânico</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 animate-bounce">
+            <i class="fa-solid fa-chevron-down text-3xl"></i>
+        </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <span class="uppercase text-emerald-600 font-medium tracking-widest">Nosso Catálogo</span>
+                    <h2 class="text-5xl font-bold text-emerald-950 mt-2">Produtos de Qualidade</h2>
+                </div>
+                
+                <div class="mt-6 md:mt-0">
+                    <input id="search-input" 
+                           onkeyup="filterProducts()"
+                           type="text" 
+                           placeholder="Buscar produtos..." 
+                           class="w-full md:w-80 border border-gray-300 rounded-3xl px-6 py-4 focus:outline-none focus:border-emerald-500">
+                </div>
+            </div>
+            
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Products populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="py-20 bg-emerald-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <img src="https://picsum.photos/id/1016/800/900" 
+                         alt="Agricultor sustentável" 
+                         class="rounded-3xl shadow-2xl w-full">
+                </div>
+                
+                <div class="md:col-span-7">
+                    <div class="inline-flex items-center gap-2 bg-white px-5 py-2 rounded-3xl mb-6 shadow">
+                        <span class="text-2xl">🌾</span>
+                        <span class="font-semibold text-emerald-700">Projeto Escolar 2026</span>
+                    </div>
+                    
+                    <h2 class="text-5xl font-bold leading-tight mb-8">AgroVerde: Tecnologia e Natureza em Harmonia</h2>
+                    
+                    <div class="prose text-lg text-gray-600">
+                        <p>Este site foi desenvolvido como projeto final de Tecnologia e Educação Ambiental. O objetivo é demonstrar como a tecnologia pode auxiliar na promoção da agricultura sustentável.</p>
+                        <p>Oferecemos uma experiência completa: catálogo de produtos, dicas técnicas, calculadora de plantio e um sistema simples de carrinho.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-6 mt-12">
+                        <div>
+                            <div class="text-4xl font-bold text-emerald-600">98%</div>
+                            <div class="text-sm text-gray-500">Satisfação dos clientes</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-emerald-600">45</div>
+                            <div class="text-sm text-gray-500">Produtos disponíveis</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-emerald-600">12</div>
+                            <div class="text-sm text-gray-500">Estados atendidos</div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="document.getElementById('contato').scrollIntoView({ behavior: 'smooth' })" 
+                            class="mt-12 bg-emerald-700 hover:bg-emerald-800 text-white px-8 py-4 rounded-3xl flex items-center gap-3 font-medium">
+                        Quero fazer parte desta revolução
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DICAS / BLOG -->
+    <section id="dicas" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-emerald-600 font-medium">CONHECIMENTO NO CAMPO</span>
+                <h2 class="text-4xl font-bold mt-3">Dicas para uma Agricultura Melhor</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white border border-gray-100 rounded-3xl overflow-hidden shadow hover:shadow-xl transition-all">
+                    <img src="https://picsum.photos/id/201/600/400" class="w-full h-56 object-cover" alt="Compostagem">
+                    <div class="p-8">
+                        <span class="text-xs uppercase tracking-widest bg-amber-100 text-amber-700 px-4 py-1 rounded-3xl">Sustentabilidade</span>
+                        <h3 class="font-semibold text-xl mt-4 mb-3">Como fazer compostagem em casa</h3>
+                        <p class="text-gray-600 line-clamp-3">Transforme resíduos orgânicos em adubo rico para suas plantas. Passo a passo completo.</p>
+                        <a href="#" class="text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-2 mt-6 text-sm font-medium">
+                            Ler mais <span class="text-lg leading-none">→</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white border border-gray-100 rounded-3xl overflow-hidden shadow hover:shadow-xl transition-all">
+                    <img src="https://picsum.photos/id/251/600/400" class="w-full h-56 object-cover" alt="Plantio">
+                    <div class="p-8">
+                        <span class="text-xs uppercase tracking-widest bg-blue-100 text-blue-700 px-4 py-1 rounded-3xl">Técnica</span>
+                        <h3 class="font-semibold text-xl mt-4 mb-3">Rotação de culturas: por que fazer?</h3>
+                        <p class="text-gray-600 line-clamp-3">Evite o esgotamento do solo e reduza pragas naturalmente com esta técnica milenar.</p>
+                        <a href="#" class="text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-2 mt-6 text-sm font-medium">
+                            Ler mais <span class="text-lg leading-none">→</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-white border border-gray-100 rounded-3xl overflow-hidden shadow hover:shadow-xl transition-all">
+                    <img src="https://picsum.photos/id/866/600/400" class="w-full h-56 object-cover" alt="Horta">
+                    <div class="p-8">
+                        <span class="text-xs uppercase tracking-widest bg-purple-100 text-purple-700 px-4 py-1 rounded-3xl">Horta Urbana</span>
+                        <h3 class="font-semibold text-xl mt-4 mb-3">Monte sua horta vertical em apartamento</h3>
+                        <p class="text-gray-600 line-clamp-3">Mesmo em espaços pequenos é possível produzir alimentos frescos e saudáveis.</p>
+                        <a href="#" class="text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-2 mt-6 text-sm font-medium">
+                            Ler mais <span class="text-lg leading-none">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-20 bg-emerald-900 text-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold">O que nossos produtores dizem</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-lg p-8 rounded-3xl">
+                    <div class="flex gap-1 text-yellow-400 mb-6">
+                        ★★★★☆
+                    </div>
+                    <p class="italic">"As sementes de tomate que comprei germinaram em menos de 5 dias! Qualidade excepcional."</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">João Mendes</div>
+                            <div class="text-emerald-300 text-sm">Pequeno produtor - MG</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-lg p-8 rounded-3xl">
+                    <div class="flex gap-1 text-yellow-400 mb-6">
+                        ★★★★★
+                    </div>
+                    <p class="italic">"O kit de irrigação por gotejamento chegou rápido e foi super fácil de instalar. Minha produção aumentou 40%!"</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Maria Silva</div>
+                            <div class="text-emerald-300 text-sm">Horticultora - SP</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-lg p-8 rounded-3xl">
+                    <div class="flex gap-1 text-yellow-400 mb-6">
+                        ★★★★☆
+                    </div>
+                    <p class="italic">"Adorei o atendimento e as dicas que vieram junto com os produtos. Recomendo!"</p>
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Pedro Costa</div>
+                            <div class="text-emerald-300 text-sm">Estudante de Agronomia</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARRINHO MODAL -->
+    <div id="cart-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+        <div class="bg-white rounded-3xl max-w-lg w-full mx-4 max-h-[90vh] overflow-hidden flex flex-col">
+            <div class="p-6 border-b flex items-center justify-between">
+                <h3 class="text-2xl font-semibold">Seu Carrinho</h3>
+                <button onclick="toggleCart()" class="text-3xl leading-none text-gray-400 hover:text-gray-600">×</button>
+            </div>
+            
+            <div id="cart-items" class="flex-1 p-6 overflow-auto">
+                <!-- JS populated -->
+            </div>
+            
+            <div class="p-6 border-t">
+                <div class="flex justify-between text-lg mb-6">
+                    <span class="font-medium">Total</span>
+                    <span id="cart-total" class="font-bold">R$ 0,00</span>
+                </div>
+                <button onclick="checkout()" 
+                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-5 rounded-3xl text-lg font-semibold">
+                    Finalizar Compra
+                </button>
+                <p class="text-center text-xs text-gray-500 mt-4">Este é um projeto demonstrativo. Não processa pagamentos reais.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTATO -->
+    <section id="contato" class="py-20 bg-gray-100">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-5xl font-bold mb-8">Fale com a gente</h2>
+                    <p class="text-lg text-gray-600">Tire suas dúvidas ou envie sugestões para o projeto escolar.</p>
+                    
+                    <div class="mt-12 space-y-8">
+                        <div class="flex gap-6">
+                            <div class="text-4xl">📍</div>
+                            <div>
+                                <div class="font-semibold">Endereço</div>
+                                <div class="text-gray-600">Escola Estadual Tecnológica<br>Av. das Nações, 1234 - Centro</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="text-4xl">📧</div>
+                            <div>
+                                <div class="font-semibold">E-mail</div>
+                                <a href="mailto:contato@agroverde.edu" class="text-emerald-600 hover:underline">contato@agroverde.edu</a>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="text-4xl">📱</div>
+                            <div>
+                                <div class="font-semibold">Telefone</div>
+                                <div class="text-gray-600">(11) 98765-4321</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <form onsubmit="handleSubmit(event)" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Seu nome</label>
+                        <input type="text" id="name" required
+                               class="w-full px-6 py-4 border border-gray-300 rounded-3xl focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">E-mail</label>
+                        <input type="email" id="email" required
+                               class="w-full px-6 py-4 border border-gray-300 rounded-3xl focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Mensagem</label>
+                        <textarea id="message" rows="5" required
+                                  class="w-full px-6 py-4 border border-gray-300 rounded-3xl focus:outline-none focus:border-emerald-500"></textarea>
+                    </div>
+                    <button type="submit"
+                            class="w-full bg-emerald-700 text-white py-5 rounded-3xl font-semibold hover:bg-emerald-800 transition-colors">
+                        Enviar Mensagem
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-emerald-950 text-emerald-100 py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-9 h-9 bg-emerald-600 rounded-2xl flex items-center justify-center text-2xl">🌱</div>
+                    <span class="font-bold text-3xl text-white">AgroVerde</span>
+                </div>
+                <p class="text-emerald-300 text-sm">Plataforma educacional e comercial para agricultura sustentável.</p>
+                <p class="mt-8 text-xs text-emerald-400">© 2026 Projeto Escolar - Todos direitos reservados</p>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold mb-6 text-white">Navegação</h4>
+                <div class="space-y-3 text-sm">
+                    <a href="#" class="block hover:text-white transition-colors">Catálogo</a>
+                    <a href="#" class="block hover:text-white transition-colors">Dicas</a>
+                    <a href="#" class="block hover:text-white transition-colors">Sobre o projeto</a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold mb-6 text-white">Produtos</h4>
+                <div class="space-y-3 text-sm">
+                    <a href="#" class="block hover:text-white transition-colors">Sementes Orgânicas</a>
+                    <a href="#" class="block hover:text-white transition-colors">Ferramentas</a>
+                    <a href="#" class="block hover:text-white transition-colors">Irrigação</a>
+                    <a href="#" class="block hover:text-white transition-colors">Adubos Naturais</a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold mb-6 text-white">Redes Sociais</h4>
+                <div class="flex gap-6 text-3xl">
+                    <a href="#" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+                
+                <div class="mt-12">
+                    <div class="text-xs uppercase tracking-widest mb-2">Feito com</div>
+                    <div class="flex items-center gap-2 text-emerald-300">
+                        ❤️ <span class="text-sm">e muita dedicação</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already included via CDN
+        
+        // Sample Products
+        let products = [
+            {
+                id: 1,
+                name: "Kit Sementes Orgânicas Premium",
+                price: 89.90,
+                category: "sementes",
+                img: "https://picsum.photos/id/1015/300/300",
+                description: "10 variedades de hortaliças"
+            },
+            {
+                id: 2,
+                name: "Sistema de Irrigação por Gotejamento",
+                price: 249.00,
+                category: "ferramentas",
+                img: "https://picsum.photos/id/201/300/300",
+                description: "Para 50m²"
+            },
+            {
+                id: 3,
+                name: "Adubo Orgânico Bokashi 5kg",
+                price: 45.50,
+                category: "adubos",
+                img: "https://picsum.photos/id/251/300/300",
+                description: "Fertilizante japonês"
+            },
+            {
+                id: 4,
+                name: "Enxada Ergonômica Profissional",
+                price: 129.90,
+                category: "ferramentas",
+                img: "https://picsum.photos/id/866/300/300",
+                description: "Cabo de madeira"
+            },
+            {
+                id: 5,
+                name: "Sementes de Milho Orgânico",
+                price: 24.90,
+                category: "sementes",
+                img: "https://picsum.photos/id/133/300/300",
+                description: "Pacote 500g"
+            },
+            {
+                id: 6,
+                name: "Kit Horta Vertical",
+                price: 189.00,
+                category: "ferramentas",
+                img: "https://picsum.photos/id/180/300/300",
+                description: "6 vasos + substrato"
+            }
+        ]
+        
+        let cart = []
+        
+        // Render Products
+        function renderProducts(filteredProducts) {
+            const container = document.getElementById("products-grid")
+            container.innerHTML = ""
+            
+            filteredProducts.forEach(product => {
+                const card = document.createElement("div")
+                card.className = "product-card bg-white border border-gray-100 rounded-3xl overflow-hidden group"
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${product.img}" class="w-full h-64 object-cover" alt="${product.name}">
+                        <div class="absolute top-4 right-4 bg-white px-3 py-1 text-xs font-semibold rounded-3xl shadow">
+                            ${product.category}
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg leading-tight mb-1">${product.name}</h3>
+                        <p class="text-gray-
